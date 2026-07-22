@@ -1,0 +1,10 @@
+transitguard:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # The loader (derived_chain.loader) populates this same file with raw_*
+      # tables before `dbt run`. Overridable so the entrypoint can point at an
+      # absolute path.
+      path: "{{ env_var('TG_DUCKDB_PATH', 'transitguard.duckdb') }}"
+      threads: 1

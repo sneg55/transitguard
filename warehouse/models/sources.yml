@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: gtfs_raw
+    description: Raw GTFS tables loaded from the feed zip by derived_chain.loader.
+    schema: main
+    tables:
+      - name: raw_stops
+      - name: raw_stop_times
+      - name: raw_trips
+      - name: raw_routes
+      - name: raw_calendar

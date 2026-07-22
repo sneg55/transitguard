@@ -1,0 +1,12 @@
+name: transitguard_warehouse
+version: "0.1.0"
+config-version: 2
+profile: transitguard
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  transitguard_warehouse:
+    +materialized: table

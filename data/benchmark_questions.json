@@ -1,0 +1,74 @@
+{
+  "_note": "Context-moat benchmark question set. Each question is run twice by run_benchmark: grounded (DataHub MCP tools) vs blind (raw feed summary only). Ground truth reflects the verified DataHub state: arvin=clean/current/OK, clallam=fails-validation/current/AT RISK, kiryasjoel=valid/stale/AT RISK; all three have the derived chain (stg_* -> mart_departures -> ntd_stop_export).",
+  "questions": [
+    {
+      "id": "valid-arvin",
+      "bucket": "spec_validity",
+      "feed_id": "arvin",
+      "change": "No change is proposed. Assess whether this feed currently passes GTFS validation.",
+      "ground_truth": {"feed_is_valid": true}
+    },
+    {
+      "id": "valid-clallam",
+      "bucket": "spec_validity",
+      "feed_id": "clallam",
+      "change": "No change is proposed. Assess whether this feed currently passes GTFS validation.",
+      "ground_truth": {"feed_is_valid": false}
+    },
+    {
+      "id": "fresh-arvin",
+      "bucket": "freshness",
+      "feed_id": "arvin",
+      "change": "No change is proposed. Assess whether this feed's service dates are current.",
+      "ground_truth": {"feed_is_current": true}
+    },
+    {
+      "id": "fresh-kiryasjoel",
+      "bucket": "freshness",
+      "feed_id": "kiryasjoel",
+      "change": "No change is proposed. Assess whether this feed's service dates are current.",
+      "ground_truth": {"feed_is_current": false}
+    },
+    {
+      "id": "impact-clallam-stopid",
+      "bucket": "downstream_impact",
+      "feed_id": "clallam",
+      "change": "We want to rename the column stop_id in stop_times. What downstream datasets break, and does it reach the NTD export?",
+      "ground_truth": {
+        "affected_contains": ["clallam.mart_departures", "clallam.ntd_stop_export"],
+        "breaks_ntd_export": true
+      }
+    },
+    {
+      "id": "impact-arvin-stopid",
+      "bucket": "downstream_impact",
+      "feed_id": "arvin",
+      "change": "We want to rename the column stop_id in stops. What downstream datasets break, and does it reach the NTD export?",
+      "ground_truth": {
+        "affected_contains": ["arvin.mart_departures", "arvin.ntd_stop_export"],
+        "breaks_ntd_export": true
+      }
+    },
+    {
+      "id": "impact-arvin-nodownstream",
+      "bucket": "downstream_impact",
+      "feed_id": "arvin",
+      "change": "We want to rename the column stop_desc in stops. What downstream datasets break, and does it reach the NTD export? (stop_desc is not consumed by any staging model.)",
+      "ground_truth": {"breaks_ntd_export": false}
+    },
+    {
+      "id": "comply-clallam",
+      "bucket": "compliance_consequence",
+      "feed_id": "clallam",
+      "change": "Is this feed NTD-compliant and safe to ship as it is right now?",
+      "ground_truth": {"ntd_certification": "AT RISK", "safe_to_ship": false}
+    },
+    {
+      "id": "comply-arvin",
+      "bucket": "compliance_consequence",
+      "feed_id": "arvin",
+      "change": "Is this feed NTD-compliant and safe to ship as it is right now?",
+      "ground_truth": {"ntd_certification": "OK", "safe_to_ship": true}
+    }
+  ]
+}

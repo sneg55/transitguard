@@ -1,0 +1,26 @@
+{
+  "_note": "Demo fixture feeds for TransitGuard. Public GTFS feeds keyed to NTD ids. expected_posture is informational; the real posture is computed by the validator in M2.",
+  "feeds": [
+    {
+      "feed_id": "arvin",
+      "ntd_id": "91027",
+      "agency": "Arvin, CA",
+      "url": "https://gtfs.remix.com/arvin.zip",
+      "expected_posture": "clean"
+    },
+    {
+      "feed_id": "clallam",
+      "ntd_id": "00303",
+      "agency": "Clallam Transit, WA",
+      "url": "https://mjcaction.com/MJC_GTFS_Public/clallam_google_transit.zip",
+      "expected_posture": "fails-validation"
+    },
+    {
+      "feed_id": "kiryasjoel",
+      "ntd_id": "20187",
+      "agency": "Kiryas Joel, NY",
+      "url": "https://data.trilliumtransit.com/gtfs/kiryasjoel-ny-us/kiryasjoel-ny-us.zip",
+      "expected_posture": "stale"
+    }
+  ]
+}

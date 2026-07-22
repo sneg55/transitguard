@@ -1,0 +1,32 @@
+node_modules/
+.DS_Store
+.env
+.env.local
+*.log
+__pycache__/
+.venv/
+dist/
+build/
+.cache/
+coverage/
+CLAUDE.local.md
+.harness/ledger.jsonl
+scratch/
+.pytest_cache/
+
+# Internal/working docs + Claude Code tooling: kept on disk, excluded from the public repo.
+# All product-facing content lives in README.md. README images live in assets/ (tracked).
+CLAUDE.md
+docs/
+.claude/
+
+# Demo media. The video is linked on Devpost; the demo-src pipeline stays local.
+media/
+# dbt-duckdb build artifacts (the warehouse SQL models are tracked; outputs are not)
+warehouse/*.duckdb
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+warehouse/.user.yml
+# canonical gtfs-validator jar (MobilityData, Apache-2.0) — provide locally, not committed
+vendor/

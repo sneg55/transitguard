@@ -1,0 +1,17 @@
+[project]
+name = "transitguard"
+version = "0.1.0"
+description = "Lineage-grounded transit-feed compliance and impact agent on DataHub"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "acryl-datahub>=1.6.0.15",
+    "dbt-duckdb>=1.10.1",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.411",
+    "pytest>=9.1.1",
+    "ruff>=0.15.22",
+]
