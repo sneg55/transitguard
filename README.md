@@ -8,7 +8,7 @@ funding eligibility: *is this feed compliant with the federal funding mandate
 right now, and if it changes or breaks, what downstream products and which federal
 report go down with it?*
 
-Built for the **Build with DataHub: The Agent Hackathon**. Name is a placeholder.
+Built for the **Build with DataHub: The Agent Hackathon**.  
 
 > The problem: the FTA now requires fixed-route agencies that take federal money to
 > publish a valid, current GTFS feed, tied to National Transit Database (NTD)
