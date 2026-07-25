@@ -1,5 +1,10 @@
 # TransitGuard
 
+[![License](https://img.shields.io/github/license/sneg55/transitguard)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/sneg55/transitguard)](https://github.com/sneg55/transitguard/stargazers)
+![Python 3.11](https://img.shields.io/badge/Python%203.11-3776AB?logo=python&logoColor=fff)
+![DataHub](https://img.shields.io/badge/DataHub-1890FF)
+
 **A lineage-grounded transit-feed compliance and change-impact agent, built on [DataHub](https://datahub.com).**
 
 TransitGuard turns a transit agency's GTFS feeds into a governed DataHub context
